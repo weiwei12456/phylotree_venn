@@ -1,0 +1,13 @@
+id,Division,Phylum
+Pro_001,Proteobacteria,Proteobacteria
+Pro_002,Firmicutes,Firmicutes
+Pro_003,Bacteroidetes,Bacteroidetes
+Pro_004,Actinobacteria,Actinobacteria
+Pro_005,Proteobacteria,Proteobacteria
+Pro_006,Firmicutes,Firmicutes
+Pro_007,Chloroflexi,Chloroflexi
+Pro_008,Bacteroidetes,Bacteroidetes
+EUK_001,Fungi,Ascomycota
+EUK_002,Metazoa,Arthropoda
+EUK_003,Chlorophyta,Chlorophyta
+EUK_004,Ciliophora,Ciliophora

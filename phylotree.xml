@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tool id="phylotree_venn" name="Phylotree + Venn Diagram" version="1.0.0" profile="21.05">
+  <description>构建16S/18S共网络系统发育树和维恩图</description>
+
+  <!--
+    依赖说明：
+    ggtreeExtra / ggVennDiagram 等包不在标准 bioconda/conda-forge 频道，
+    因此使用预配置的 conda 环境 __phylotree_env（已在容器内手动安装所有依赖）。
+    Galaxy 运行时通过 CONDA_PREFIX 环境变量或 command 中的绝对路径调用。
+  -->
+  <requirements>
+    <requirement type="package" version="4.3">r-base</requirement>
+    <requirement type="package">fasttree</requirement>
+    <requirement type="package">r-optparse</requirement>
+    <requirement type="package">r-readr</requirement>
+    <requirement type="package">bioconductor-biostrings</requirement>
+    <requirement type="package">r-ape</requirement>
+    <requirement type="package">bioconductor-decipher</requirement>
+    <requirement type="package">r-dplyr</requirement>
+    <requirement type="package">r-tidyr</requirement>
+    <requirement type="package">r-tibble</requirement>
+    <requirement type="package">r-ggplot2</requirement>
+    <requirement type="package">bioconductor-ggtree</requirement>
+    <requirement type="package">bioconductor-ggtreeextra</requirement>
+    <requirement type="package">bioconductor-treeio</requirement>
+    <requirement type="package">r-upsetr</requirement>
+    <requirement type="package">r-ggvenndiagram</requirement>
+  </requirements>
+
+  <command detect_errors="exit_code"><![CDATA[
+    Rscript '${__tool_directory__}/phylotree.R'
+      --otu_table     '$otu_table'
+      --network_edge  '$network_edge'
+      --network_node  '$network_node'
+      --fasta         '$fasta_sequences'
+      --taxonomy      '$taxonomy_table'
+      --output_tree   '$output_tree'
+      --output_venn   '$output_venn'
+      --fasttree_path "\$(which FastTree)"
+      --width_tree    $figure_params.width_tree
+      --height_tree   $figure_params.height_tree
+      --width_venn    $figure_params.width_venn
+      --height_venn   $figure_params.height_venn
+      --dpi           $figure_params.dpi
+  ]]></command>
+
+  <inputs>
+    <!-- ===== 必需输入文件 ===== -->
+    <param name="otu_table" type="data" format="csv,tabular"
+           label="OTU丰度表"
+           help="CSV格式，行名为OTU编号（如 OTU_001），列为样本。" />
+
+    <param name="network_edge" type="data" format="csv,tabular"
+           label="网络边文件"
+           help="CSV格式，必须包含列：source, target, weight, cor（cor值为pp/np）。" />
+
+    <param name="network_node" type="data" format="csv,tabular"
+           label="网络节点文件"
+           help="CSV格式，第一列为节点ID（EUK_xxx 或 Pro_xxx），必须包含 Division 列（及可选的 Phylum 列）。" />
+
+    <param name="fasta_sequences" type="data" format="fasta"
+           label="OTU序列文件（FASTA）"
+           help="包含所有OTU序列，序列名与OTU编号一致（如 OTU_001）。" />
+
+    <param name="taxonomy_table" type="data" format="tabular"
+           label="分类学信息表"
+           help="制表符分隔，第一列为 OTU 编号（OTU_xxx 格式），包含 Division 等分类列。兼容旧版 Pro_xxx 格式（自动转换）。" />
+
+    <!-- ===== 图形尺寸参数 ===== -->
+    <section name="figure_params" title="图形参数" expanded="false">
+      <param name="width_tree" type="float" value="8" min="3" max="30"
+             label="树图宽度（英寸）" />
+      <param name="height_tree" type="float" value="8" min="3" max="30"
+             label="树图高度（英寸）" />
+      <param name="width_venn" type="float" value="9" min="3" max="30"
+             label="维恩图宽度（英寸）" />
+      <param name="height_venn" type="float" value="9" min="3" max="30"
+             label="维恩图高度（英寸）" />
+      <param name="dpi" type="integer" value="300" min="72" max="1200"
+             label="图片分辨率（DPI）"
+             help="推荐300用于出版，72用于快速预览。" />
+    </section>
+  </inputs>
+
+  <outputs>
+    <data name="output_tree" format="jpg"
+          label="${tool.name} - 系统发育树 (${on_string})" />
+    <data name="output_venn" format="jpg"
+          label="${tool.name} - 维恩图 (${on_string})" />
+  </outputs>
+
+  <tests>
+    <test expect_num_outputs="2">
+      <param name="otu_table"        value="test_otu.csv" />
+      <param name="network_edge"     value="test_edge.csv" />
+      <param name="network_node"     value="test_node.csv" />
+      <param name="fasta_sequences"  value="test_seqs.fasta" />
+      <param name="taxonomy_table"   value="test_taxonomy.txt" />
+      <output name="output_tree"     file="expected_tree.jpg" compare="sim_size" delta="500000" />
+      <output name="output_venn"     file="expected_venn.jpg" compare="sim_size" delta="500000" />
+    </test>
+  </tests>
+
+  <help><![CDATA[
+.. class:: infomark
+
+**工具说明**
+
+该工具基于16S/18S共现网络数据，完成以下两项分析：
+
+1. **系统发育树可视化**
+
+   - 从网络节点中筛选 ``Pro_`` 前缀的OTU节点
+   - 使用 DECIPHER 进行多序列比对
+   - 使用 **FastTree** 构建系统发育树（Newick格式）
+   - 使用 **ggtree** 生成环形树图，外圈叠加：
+
+     - 各门分类颜色（tippoint）
+     - 与真核生物节点（Fungi/Metazoa等）的正/负相关连线点
+     - 各样本相对丰度柱状图
+
+2. **维恩图**
+
+   - 统计每个真核生物门（Phylum）与16S OTU的重合程度
+   - 使用 **ggVennDiagram** 生成
+
+-----
+
+**输入文件格式**
+
++--------------------+--------+-----------------------------------------+
+| 参数               | 格式   | 说明                                    |
++====================+========+=========================================+
+| OTU丰度表          | CSV    | 行=OTU，列=样本，第一列为OTU编号         |
++--------------------+--------+-----------------------------------------+
+| 网络边文件         | CSV    | 列：source, target, weight, cor          |
++--------------------+--------+-----------------------------------------+
+| 网络节点文件       | CSV    | 第一列=id，含Division（和可选Phylum）列  |
++--------------------+--------+-----------------------------------------+
+| OTU序列（FASTA）   | FASTA  | 序列名与OTU丰度表行名一致               |
++--------------------+--------+-----------------------------------------+
+| 分类学信息表       | TSV    | 第一列为OTU_xxx ID，含Division分类列（兼容旧版Pro_xxx格式）|
++--------------------+--------+-----------------------------------------+
+
+-----
+
+**节点ID约定**
+
+- ``Pro_xxx``：16S原核生物节点（对应OTU_xxx）
+- ``EUK_xxx``：18S真核生物节点
+
+-----
+
+**依赖软件**
+
+- R（≥4.3）及包：optparse, Biostrings, DECIPHER, ape, ggtree, ggtreeExtra, ggVennDiagram 等
+- FastTree（需在系统PATH中可用）
+  ]]></help>
+
+  <citations>
+    <citation type="doi">10.1093/molbev/msn173</citation>   <!-- FastTree -->
+    <citation type="doi">10.1093/molbev/msx246</citation>   <!-- ggtree -->
+    <citation type="bibtex">
+@Manual{,
+  title  = {R: A Language and Environment for Statistical Computing},
+  author = {{R Core Team}},
+  year   = {2024},
+  url    = {https://www.R-project.org/}
+}
+    </citation>
+  </citations>
+</tool>

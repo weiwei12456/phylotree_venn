@@ -1,0 +1,9 @@
+	Division	Class	Order	Family	Genus
+OTU_001	Proteobacteria	Gammaproteobacteria	Pseudomonadales	Pseudomonadaceae	Pseudomonas
+OTU_002	Firmicutes	Bacilli	Bacillales	Bacillaceae	Bacillus
+OTU_003	Bacteroidetes	Bacteroidia	Bacteroidales	Bacteroidaceae	Bacteroides
+OTU_004	Actinobacteria	Actinomycetes	Actinomycetales	Streptomycetaceae	Streptomyces
+OTU_005	Proteobacteria	Alphaproteobacteria	Rhizobiales	Rhizobiaceae	Rhizobium
+OTU_006	Firmicutes	Clostridia	Clostridiales	Clostridiaceae	Clostridium
+OTU_007	Chloroflexi	Anaerolineae	Anaerolineales	Anaerolineaceae	Anaerolinea
+OTU_008	Bacteroidetes	Bacteroidia	Chitinophagales	Chitinophagaceae	Chitinophaga

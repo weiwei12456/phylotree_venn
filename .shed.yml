@@ -1,0 +1,14 @@
+categories:
+  - Metagenomics
+  - Visualization
+description: Build phylogenetic tree and Venn diagram from 16S/18S co-occurrence network data
+homepage_url: https://github.com/weiwei12456
+long_description: |
+  Phylotree + Venn Diagram tool builds circular phylogenetic trees from 16S/18S
+  co-occurrence network data and generates Venn diagrams showing overlap between
+  prokaryotic and eukaryotic OTU associations. Uses DECIPHER for sequence alignment
+  and FastTree for tree construction.
+name: phylotree_venn
+owner: weiwei12456
+remote_repository_url: https://github.com/weiwei12456/phylotree_venn
+type: unrestricted

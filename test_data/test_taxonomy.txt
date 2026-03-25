@@ -1,0 +1,7 @@
+OTU_ID	Domain	Phylum	Class	Order	Family	Genus	Division
+OTU_001	Bacteria	Firmicutes	Bacilli	Lactobacillales	Streptococcaceae	Streptococcus	Firmicutes
+OTU_002	Bacteria	Bacteroidetes	Bacteroidia	Bacteroidales	Bacteroidaceae	Bacteroides	Bacteroidetes
+OTU_003	Bacteria	Proteobacteria	Gammaproteobacteria	Pseudomonadales	Pseudomonadaceae	Pseudomonas	Proteobacteria
+OTU_004	Bacteria	Firmicutes	Clostridia	Clostridiales	Clostridiaceae	Clostridium	Firmicutes
+OTU_005	Bacteria	Chloroflexi	Chloroflexia	Chloroflexales	Chloroflexaceae	Chloroflexus	Chloroflexi
+OTU_006	Bacteria	Actinobacteria	Actinobacteria	Corynebacteriales	Corynebacteriaceae	Corynebacterium	Actinobacteria

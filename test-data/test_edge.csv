@@ -1,0 +1,13 @@
+source,target,weight,cor
+EUK_001,Pro_001,0.85,pp
+EUK_001,Pro_003,0.72,pp
+EUK_001,Pro_005,0.65,np
+EUK_002,Pro_002,0.78,pp
+EUK_002,Pro_004,0.60,np
+EUK_002,Pro_006,0.55,pp
+EUK_003,Pro_001,0.70,np
+EUK_003,Pro_007,0.82,pp
+EUK_003,Pro_008,0.68,pp
+EUK_004,Pro_003,0.75,pp
+EUK_004,Pro_005,0.62,np
+EUK_004,Pro_008,0.58,pp
